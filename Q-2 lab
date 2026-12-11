@@ -1,0 +1,43 @@
+public class Main {
+    private static class Node {
+        int value;
+        Node next;
+        Node prev;
+
+        Node(int value) {
+            this.value = value;
+        }
+    }
+
+    public static void main(String[] args) {
+        int n = 5;
+        Node head = null;
+        Node prev = null;
+
+        for (int i = 1; i <= n; i++) {
+            Node node = new Node(i);
+            node.prev = prev;
+            if (prev == null) {
+                head = node;
+            } else {
+                prev.next = node;
+            }
+            prev = node;
+        }
+
+        Node newNode = new Node(0);
+        newNode.next = head;
+        if (head != null) {
+            head.prev = newNode;
+        }
+        head = newNode;
+
+        for (Node current = head; current != null; current = current.next) {
+            System.out.print(current.value);
+            if (current.next != null) {
+                System.out.print(" ");
+            }
+        }
+        System.out.println();
+    }
+}
