@@ -1,0 +1,45 @@
+import java.util.*;
+
+class Node {
+    int val;
+    Node next;
+    Node prev;
+}
+
+public class Main {
+    public static void main(String[] args) {
+        int n = 5;
+        Node head = null, prev = null;
+        for (int i = 1; i <= n; i++) {
+            Node newNode = new Node();
+            newNode.val = i * 10;
+            newNode.next = null;
+            newNode.prev = null;
+            
+            if (head == null) head = newNode;
+            
+            newNode.prev = prev;
+            if (prev != null) prev.next = newNode;
+            prev = newNode;
+        }
+        Node current = head;
+        Node reversedHead = null;
+        while (current != null) {
+            Node next = current.next;
+            current.next = current.prev;
+            current.prev = next;
+            reversedHead = current;
+            current = next;
+        }
+        head = reversedHead;
+
+        current = head;
+        while (current != null) {
+            System.out.print(current.val);
+            if (current.next != null) System.out.print(" <-> ");
+            current = current.next;
+        }
+        System.out.println();
+    }
+}
+    
